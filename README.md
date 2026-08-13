@@ -1,3 +1,5 @@
+## 🌐 Live Demo
+Check out the deployed app here: https://opinion-mining-system-for-market-analysis.streamlit.app/
 Opinion Mining System for Market Analysis
 
 ## Overview
