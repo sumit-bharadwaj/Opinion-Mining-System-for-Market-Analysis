@@ -10,36 +10,44 @@ from nltk.tokenize import word_tokenize
 
 from functools import lru_cache
 
-# Download required resources
-for res in ["punkt", "punkt_tab", "stopwords"]:
-    try:
-        nltk.download(res, quiet=True)
-    except Exception:
-        pass
+_nlp = None
+_all_stopwords = None
 
-# Load spaCy model (disable NER for faster processing)
-try:
-    nlp = spacy.load("en_core_web_sm", disable=["ner"])
-except OSError:
-    from spacy.cli import download
-    download("en_core_web_sm")
-    nlp = spacy.load("en_core_web_sm", disable=["ner"])
+def get_nlp():
+    global _nlp
+    if _nlp is None:
+        try:
+            _nlp = spacy.load("en_core_web_sm", disable=["ner"])
+        except OSError:
+            from spacy.cli import download
+            download("en_core_web_sm")
+            _nlp = spacy.load("en_core_web_sm", disable=["ner"])
+    return _nlp
 
+def get_stopwords():
+    global _all_stopwords
+    if _all_stopwords is None:
+        for res in ["punkt", "punkt_tab", "stopwords"]:
+            try:
+                nltk.download(res, quiet=True)
+            except Exception:
+                pass
+        try:
+            from nltk.corpus import stopwords
+            english_stopwords = set(stopwords.words("english"))
+        except Exception:
+            english_stopwords = set()
 
-# Stopwords
-
-english_stopwords = set(stopwords.words("english"))
-
-hinglish_stopwords = {
-    "hai", "tha", "thi", "the",
-    "ka", "ki", "ke",
-    "bahut", "bohot",
-    "ye", "woh", "iska",
-    "uska", "mera", "teri",
-    "kuch", "nahi"
-}
-
-all_stopwords = english_stopwords.union(hinglish_stopwords)
+        hinglish_stopwords = {
+            "hai", "tha", "thi", "the",
+            "ka", "ki", "ke",
+            "bahut", "bohot",
+            "ye", "woh", "iska",
+            "uska", "mera", "teri",
+            "kuch", "nahi"
+        }
+        _all_stopwords = english_stopwords.union(hinglish_stopwords)
+    return _all_stopwords
 
 
 # Hinglish normalization
@@ -123,9 +131,10 @@ def tokenize_text(text):
 # Remove stopwords
 
 def remove_stopwords(tokens):
+    sw = get_stopwords()
     return [
         word for word in tokens
-        if word not in all_stopwords
+        if word not in sw
         and len(word) > 2
     ]
 
@@ -133,7 +142,8 @@ def remove_stopwords(tokens):
 # Lemmatization
 
 def lemmatize_text(tokens):
-    doc = nlp(" ".join(tokens))
+    nlp_model = get_nlp()
+    doc = nlp_model(" ".join(tokens))
 
     lemmas = [
         token.lemma_

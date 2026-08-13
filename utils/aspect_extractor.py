@@ -1,6 +1,6 @@
 from collections import Counter
 from textblob import TextBlob
-from utils.preprocess import preprocess_text, nlp
+from utils.preprocess import preprocess_text, get_nlp
 
 
 POSITIVE_WORDS = {
@@ -58,7 +58,7 @@ class AspectExtractor:
     def detect_aspects(self, text):
         processed = preprocess_text(text)
 
-        doc = nlp(processed)
+        doc = get_nlp()(processed)
 
         nouns = []
 

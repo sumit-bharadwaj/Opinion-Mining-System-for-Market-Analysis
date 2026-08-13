@@ -77,8 +77,6 @@ run_btn = st.sidebar.button("Analyze")
 def load_engine():
     return SmartAnalyzer()
 
-engine = load_engine()
-
 
 # Analyze
 
@@ -90,6 +88,8 @@ if uploaded_file and run_btn:
     st.success(
         f"{len(reviews)} reviews extracted"
     )
+
+    engine = load_engine()
 
     progress_bar = st.progress(0.0)
     status_text = st.empty()
