@@ -100,11 +100,14 @@ class SmartAnalyzer:
         }
 
     # batch analyze
-    def batch_analyze(self, reviews):
-        return [
-            self.analyze(review)
-            for review in reviews
-        ]
+    def batch_analyze(self, reviews, progress_callback=None):
+        results = []
+        total = len(reviews)
+        for idx, review in enumerate(reviews):
+            results.append(self.analyze(review))
+            if progress_callback:
+                progress_callback(idx + 1, total)
+        return results
 
 
 if __name__ == "__main__":

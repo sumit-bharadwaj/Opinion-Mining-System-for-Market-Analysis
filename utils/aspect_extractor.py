@@ -1,10 +1,6 @@
 from collections import Counter
 from textblob import TextBlob
-import spacy
-
-from utils.preprocess import preprocess_text
-
-nlp = spacy.load("en_core_web_sm")
+from utils.preprocess import preprocess_text, nlp
 
 
 POSITIVE_WORDS = {
@@ -101,16 +97,17 @@ class AspectExtractor:
     # analyze
     def analyze(self, review):
         aspects = self.detect_aspects(review)
+        sentiment = self.get_sentiment(review)
 
         if not aspects:
             return {
-                "General": self.get_sentiment(review)
+                "General": sentiment
             }
 
         result = {}
 
         for aspect in aspects:
-            result[aspect] = self.get_sentiment(review)
+            result[aspect] = sentiment
 
         return result
 

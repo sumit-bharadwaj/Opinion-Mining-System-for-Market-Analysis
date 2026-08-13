@@ -91,8 +91,18 @@ if uploaded_file and run_btn:
         f"{len(reviews)} reviews extracted"
     )
 
-    with st.spinner("Running AI analysis..."):
-        results = engine.batch_analyze(reviews)
+    progress_bar = st.progress(0.0)
+    status_text = st.empty()
+
+    def update_progress(current, total):
+        ratio = current / total if total > 0 else 1.0
+        progress_bar.progress(ratio)
+        status_text.text(f"⚡ Analyzing review {current} of {total}...")
+
+    results = engine.batch_analyze(reviews, progress_callback=update_progress)
+
+    progress_bar.empty()
+    status_text.empty()
 
     df = build_dataframe(results)
 

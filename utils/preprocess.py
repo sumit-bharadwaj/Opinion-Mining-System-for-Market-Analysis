@@ -8,15 +8,22 @@ from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 
 
+from functools import lru_cache
+
 # Download required resources
+for res in ["punkt", "punkt_tab", "stopwords"]:
+    try:
+        nltk.download(res, quiet=True)
+    except Exception:
+        pass
 
-nltk.download("punkt")
-nltk.download("stopwords")
-
-# Load spaCy model
-# install first:
-# python -m spacy download en_core_web_sm
-nlp = spacy.load("en_core_web_sm")
+# Load spaCy model (disable NER for faster processing)
+try:
+    nlp = spacy.load("en_core_web_sm", disable=["ner"])
+except OSError:
+    from spacy.cli import download
+    download("en_core_web_sm")
+    nlp = spacy.load("en_core_web_sm", disable=["ner"])
 
 
 # Stopwords
@@ -139,6 +146,7 @@ def lemmatize_text(tokens):
 
 # Full pipeline
 
+@lru_cache(maxsize=4096)
 def preprocess_text(text):
     text = clean_text(text)
     text = normalize_text(text)

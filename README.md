@@ -70,19 +70,41 @@ Opinion Mining System for Market Analysis/
 7. Extract important aspects automatically
 8. Generate dashboard and reports
 
-## How to Run
+## How to Run & Deploy
 
-Install dependencies:
-
+### 1. Run Locally
+```bash
+# Install dependencies
 python -m pip install -r requirements.txt
 
-Run application:
-
+# Launch Streamlit app
 streamlit run app.py
+```
+Open [http://localhost:8501](http://localhost:8501) in your browser.
 
-Open browser:
+---
 
-http://localhost:8501
+### 2. Deploy to Streamlit Community Cloud (Free Cloud Hosting)
+1. Push your repository to **GitHub**:
+   ```bash
+   git add .
+   git commit -m "Prepare for Streamlit deployment"
+   git push origin main
+   ```
+2. Go to [share.streamlit.io](https://share.streamlit.io/) and log in with GitHub.
+3. Click **"New app"**.
+4. Select your Repository (`Opinion-Mining-System-for-Market-Analysis`), Branch (`main`), and Main file path (`app.py`).
+5. Click **"Deploy!"**. Your app will be live with a public URL in seconds!
+
+---
+
+### 3. Deploy on Hugging Face Spaces
+1. Go to [Hugging Face Spaces](https://huggingface.co/spaces) and click **"Create new Space"**.
+2. Choose **Streamlit** as the Space SDK.
+3. Push your repository files (`app.py`, `config.py`, `requirements.txt`, `models/`, `utils/`, `dataset/`) to the Hugging Face Space repository.
+4. Hugging Face will automatically build and launch your Streamlit app!
+
+---
 
 ## Applications
 
@@ -105,3 +127,4 @@ http://localhost:8501
 
 Sumit Bharadwaj
 Project: Opinion Mining System for Market Analysis
+
